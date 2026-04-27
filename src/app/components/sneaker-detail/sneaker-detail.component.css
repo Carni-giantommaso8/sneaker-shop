@@ -1,0 +1,151 @@
+.detail-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== IMAGE ===== */
+.detail-img-wrapper {
+  position: relative;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  border-radius: 20px 20px 0 0;
+  min-height: 240px;
+}
+
+.detail-img {
+  max-height: 200px;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0,0,0,0.2));
+}
+
+.badge-new {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #e63946;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+/* ===== CONTENT ===== */
+.detail-content {
+  padding: 1.75rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-brand {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #e63946;
+}
+
+.detail-modello {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.detail-prezzo-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.detail-prezzo {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.detail-disponibile {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4caf50;
+  background: rgba(76, 175, 80, 0.12);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ===== SECTIONS ===== */
+.detail-section h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0 0 0.6rem;
+}
+
+/* ===== TAGLIE ===== */
+.taglie-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.taglia-chip {
+  background: #2a2a2a;
+  border: 1.5px solid #3a3a3a;
+  color: #f5f5f5;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.taglia-chip:hover {
+  border-color: #e63946;
+  background: rgba(230, 57, 70, 0.1);
+  color: #e63946;
+}
+
+/* ===== DESCRIZIONE ===== */
+.detail-descrizione {
+  color: #bbb;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ===== BUTTON ===== */
+.btn-acquista {
+  margin-top: 0.5rem;
+  background: #e63946;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 14px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+  width: 100%;
+}
+
+.btn-acquista:hover {
+  background: #c1121f;
+  transform: translateY(-2px);
+}
+
+.btn-acquista:active {
+  transform: translateY(0);
+}

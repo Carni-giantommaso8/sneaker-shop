@@ -1,0 +1,59 @@
+<div class="shop-wrapper">
+  <header class="shop-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">👟</span>
+        <span class="logo-text">SNEAKER<strong>VAULT</strong></span>
+      </div>
+      <p class="tagline">Le migliori scarpe, un click alla volta.</p>
+    </div>
+  </header>
+
+  <main class="shop-main">
+    <div class="section-title">
+      <h2>Collezione</h2>
+      <span class="count">{{ sneakers.length }} modelli</span>
+    </div>
+
+    <div class="sneaker-grid">
+      @for (sneaker of sneakers; track sneaker.modello) {
+        <div
+          class="sneaker-card"
+          [class.selected]="selectedSneaker?.modello === sneaker.modello"
+          (click)="select(sneaker)">
+
+          @if (sneaker.nuovoArrivo) {
+            <span class="badge-new">NEW</span>
+          }
+
+          <div class="card-img-wrapper">
+            <img
+              [src]="sneaker.fotoUrl"
+              [alt]="sneaker.modello"
+              class="card-img"
+              onerror="this.src='https://via.placeholder.com/200x160?text=Sneaker'"
+            />
+          </div>
+
+          <div class="card-body">
+            <span class="card-brand">{{ sneaker.brand }}</span>
+            <h3 class="card-modello">{{ sneaker.modello }}</h3>
+            <div class="card-footer">
+              <span class="card-prezzo">€{{ sneaker.prezzo | number:'1.2-2' }}</span>
+              <button class="btn-detail">Dettagli →</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (selectedSneaker) {
+      <div class="detail-overlay" (click)="closeDetail()">
+        <div class="detail-panel" (click)="$event.stopPropagation()">
+          <button class="close-btn" (click)="closeDetail()">✕</button>
+          <app-sneaker-detail [sneaker]="selectedSneaker" />
+        </div>
+      </div>
+    }
+  </main>
+</div>
