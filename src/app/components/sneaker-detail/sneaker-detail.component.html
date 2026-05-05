@@ -1,40 +1,22 @@
 <div class="detail-container">
   <div class="detail-img-wrapper">
-    <img
-      [src]="sneaker.fotoUrl"
-      [alt]="sneaker.modello"
-      class="detail-img"
-      onerror="this.src='https://via.placeholder.com/300x220?text=Sneaker'"
-    />
-    @if (sneaker.nuovoArrivo) {
-      <span class="badge-new">✦ NUOVO ARRIVO</span>
-    }
+    <img [src]="sneaker.fotoUrl" [alt]="sneaker.modello" class="detail-img" />
   </div>
 
   <div class="detail-content">
-    <span class="detail-brand">{{ sneaker.brand }}</span>
-    <h2 class="detail-modello">{{ sneaker.modello }}</h2>
+    <span class="detail-brand">{{ sneaker.brand }}</span>  
+    <h2 class="detail-modello">{{ sneaker.modello }}</h2>   
 
     <div class="detail-prezzo-row">
-      <span class="detail-prezzo">€{{ sneaker.prezzo | number:'1.2-2' }}</span>
-      <span class="detail-disponibile">✓ Disponibile</span>
+      <span class="detail-prezzo">€{{ sneaker.prezzo }}</span>  
     </div>
 
     <div class="detail-section">
-      <h4>Taglie disponibili</h4>
-      <div class="taglie-grid">
-        @for (taglia of taglie; track taglia) {
-          <span class="taglia-chip">{{ taglia }}</span>
-        }
+      <h4>Taglie disponibili</h4>  
+      <div class="taglie-grid">    
+        <span class="taglia-chip" *ngFor="let taglia of taglie">{{ taglia }}</span>
       </div>
     </div>
-
-    @if (sneaker.descrizioneMateriare) {
-      <div class="detail-section">
-        <h4>Materiali & Tecnologia</h4>
-        <p class="detail-descrizione">{{ sneaker.descrizioneMateriare }}</p>
-      </div>
-    }
 
     <button class="btn-acquista">🛒 Aggiungi al Carrello</button>
   </div>

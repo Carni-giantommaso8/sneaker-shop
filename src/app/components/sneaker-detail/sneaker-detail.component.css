@@ -22,20 +22,6 @@
   filter: drop-shadow(0 12px 24px rgba(0,0,0,0.2));
 }
 
-.badge-new {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  background: #e63946;
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  padding: 5px 12px;
-  border-radius: 20px;
-  text-transform: uppercase;
-}
-
 /* ===== CONTENT ===== */
 .detail-content {
   padding: 1.75rem 2rem 2rem;
@@ -72,16 +58,6 @@
   color: #fff;
 }
 
-.detail-disponibile {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #4caf50;
-  background: rgba(76, 175, 80, 0.12);
-  border: 1px solid rgba(76, 175, 80, 0.3);
-  padding: 4px 12px;
-  border-radius: 20px;
-}
-
 /* ===== SECTIONS ===== */
 .detail-section h4 {
   font-size: 0.75rem;
@@ -115,14 +91,6 @@
   border-color: #e63946;
   background: rgba(230, 57, 70, 0.1);
   color: #e63946;
-}
-
-/* ===== DESCRIZIONE ===== */
-.detail-descrizione {
-  color: #bbb;
-  font-size: 0.92rem;
-  line-height: 1.65;
-  margin: 0;
 }
 
 /* ===== BUTTON ===== */

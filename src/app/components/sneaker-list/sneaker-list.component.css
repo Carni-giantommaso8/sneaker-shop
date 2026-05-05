@@ -81,13 +81,6 @@
   color: #fff;
 }
 
-.count {
-  color: #e63946;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-
 /* ===== GRID ===== */
 .sneaker-grid {
   display: grid;
@@ -115,23 +108,6 @@
 .sneaker-card.selected {
   border-color: #e63946;
   box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.3);
-}
-
-/* ===== BADGE NEW ===== */
-.badge-new {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #e63946;
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  padding: 4px 10px;
-  border-radius: 20px;
-  z-index: 2;
-  text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(230, 57, 70, 0.5);
 }
 
 /* ===== CARD IMAGE ===== */

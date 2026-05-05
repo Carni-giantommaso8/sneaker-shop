@@ -1,9 +1,7 @@
 export interface Sneaker {
-  modello: string;
+  modello: string; 
   brand: string;
-  prezzo: number;
-  taglieDisponibili: string;
-  nuovoArrivo: boolean;
-  fotoUrl: string;
-  descrizioneMateriare?: string;
+  prezzo: number; 
+  taglieDisponibili: string; 
+  fotoUrl: string; 
 }

@@ -1,8 +1,5 @@
-import { ApplicationConfig } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { ApplicationConfig } from '@angular/core'; // import configurazione app
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter([])
-  ]
+  providers: [] // nessun provider aggiuntivo richiesto
 };

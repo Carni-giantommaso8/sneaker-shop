@@ -3,57 +3,43 @@
     <div class="header-inner">
       <div class="logo">
         <span class="logo-icon">👟</span>
-        <span class="logo-text">SNEAKER<strong>VAULT</strong></span>
+        <span class="logo-text">SNEAKER<strong>SHOP</strong></span>
       </div>
-      <p class="tagline">Le migliori scarpe, un click alla volta.</p>
+      <p class="tagline">Le migliori scarpe di sempre</p>
     </div>
   </header>
 
   <main class="shop-main">
     <div class="section-title">
       <h2>Collezione</h2>
-      <span class="count">{{ sneakers.length }} modelli</span>
     </div>
 
     <div class="sneaker-grid">
-      @for (sneaker of sneakers; track sneaker.modello) {
-        <div
-          class="sneaker-card"
-          [class.selected]="selectedSneaker?.modello === sneaker.modello"
-          (click)="select(sneaker)">
+      <div class="sneaker-card"
+           *ngFor="let sneaker of sneakers"
+           [class.selected]="selectedSneaker?.modello === sneaker.modello"
+           (click)="select(sneaker)">
 
-          @if (sneaker.nuovoArrivo) {
-            <span class="badge-new">NEW</span>
-          }
-
-          <div class="card-img-wrapper">
-            <img
-              [src]="sneaker.fotoUrl"
-              [alt]="sneaker.modello"
-              class="card-img"
-              onerror="this.src='https://via.placeholder.com/200x160?text=Sneaker'"
-            />
-          </div>
-
-          <div class="card-body">
-            <span class="card-brand">{{ sneaker.brand }}</span>
-            <h3 class="card-modello">{{ sneaker.modello }}</h3>
-            <div class="card-footer">
-              <span class="card-prezzo">€{{ sneaker.prezzo | number:'1.2-2' }}</span>
-              <button class="btn-detail">Dettagli →</button>
-            </div>
-          </div>
+        <div class="card-img-wrapper">
+          <img [src]="sneaker.fotoUrl" [alt]="sneaker.modello" class="card-img" />
         </div>
-      }
-    </div>
 
-    @if (selectedSneaker) {
-      <div class="detail-overlay" (click)="closeDetail()">
-        <div class="detail-panel" (click)="$event.stopPropagation()">
-          <button class="close-btn" (click)="closeDetail()">✕</button>
-          <app-sneaker-detail [sneaker]="selectedSneaker" />
+        <div class="card-body">
+          <span class="card-brand">{{ sneaker.brand }}</span>
+          <h3 class="card-modello">{{ sneaker.modello }}</h3>
+          <div class="card-footer">
+            <span class="card-prezzo">€{{ sneaker.prezzo }}</span>
+            <button class="btn-detail" type="button">Dettagli →</button> 
+          </div>
         </div>
       </div>
-    }
+    </div>
+
+    <div class="detail-overlay" *ngIf="selectedSneaker" (click)="closeDetail()"><!-- overlay dettaglio -->
+      <div class="detail-panel" (click)="$event.stopPropagation()"><!-- pannello dettaglio -->
+        <button class="close-btn" type="button" (click)="closeDetail()">✕</button><!-- chiudi dettaglio -->
+        <app-sneaker-detail [sneaker]="selectedSneaker"></app-sneaker-detail><!-- componente dettaglio -->
+      </div>
+    </div>
   </main>
 </div>
