@@ -14,32 +14,35 @@
       <h2>Collezione</h2>
     </div>
 
-    <div class="sneaker-grid">
-      <div class="sneaker-card"
-           *ngFor="let sneaker of sneakers"
-           [class.selected]="selectedSneaker?.modello === sneaker.modello"
-           (click)="select(sneaker)">
+    <div class="sneaker-grid"> <!-- per ogni elemento dell array  -->
+      @for (sneaker of sneakers; track sneaker.modello) { <!-- assegna temporaneamente l elemento e usa track  -->
+        <div class="sneaker-card"  
+             [class.selected]="selectedSneaker?.modello === sneaker.modello"
+             (click)="select(sneaker)"> <!-- se il modello sneaker corrisponde a quello selezionato lo evidenzia -->
 
-        <div class="card-img-wrapper">
-          <img [src]="sneaker.fotoUrl" [alt]="sneaker.modello" class="card-img" />
-        </div>
+          <div class="card-img-wrapper">
+            <img [src]="sneaker.fotoUrl" [alt]="sneaker.modello" class="card-img" />
+          </div>
 
-        <div class="card-body">
-          <span class="card-brand">{{ sneaker.brand }}</span>
-          <h3 class="card-modello">{{ sneaker.modello }}</h3>
-          <div class="card-footer">
-            <span class="card-prezzo">€{{ sneaker.prezzo }}</span>
-            <button class="btn-detail" type="button">Dettagli →</button> 
+          <div class="card-body">
+            <span class="card-brand">{{ sneaker.brand }}</span>
+            <h3 class="card-modello">{{ sneaker.modello }}</h3>
+            <div class="card-footer">
+              <span class="card-prezzo">€{{ sneaker.prezzo }}</span>
+              <button class="btn-detail" type="button">Dettagli →</button> 
+            </div>
           </div>
         </div>
-      </div>
+      }
     </div>
 
-    <div class="detail-overlay" *ngIf="selectedSneaker" (click)="closeDetail()"><!-- overlay dettaglio -->
-      <div class="detail-panel" (click)="$event.stopPropagation()"><!-- pannello dettaglio -->
-        <button class="close-btn" type="button" (click)="closeDetail()">✕</button><!-- chiudi dettaglio -->
-        <app-sneaker-detail [sneaker]="selectedSneaker"></app-sneaker-detail><!-- componente dettaglio -->
+    @if (selectedSneaker) {
+      <div class="detail-overlay" (click)="closeDetail()"><!-- overlay dettaglio -->
+        <div class="detail-panel" (click)="$event.stopPropagation()"><!-- pannello dettaglio -->
+          <button class="close-btn" type="button" (click)="closeDetail()">✕</button><!-- chiudi dettaglio -->
+          <app-sneaker-detail [sneaker]="selectedSneaker"></app-sneaker-detail><!-- componente dettaglio -->
+        </div>
       </div>
-    </div>
+    }
   </main>
 </div>
